@@ -1,0 +1,34 @@
+{
+  "name": "Lumberyard Management System",
+  "when": "Feb - Apr 2026",
+  "line": "Management system for a timber company",
+  "tech": [
+    "Spring Boot",
+    "Java",
+    "React",
+    "MySQL",
+    "Docker"
+  ],
+  "thumb": "assets/thumbs/lumberyard.jpg",
+  "video": {
+    "youtube": "4gbGSG_fdjk"
+  },
+  "overview": "A web system built for Wood Moon Enterprises to manage the daily operations of a lumberyard, from raw logs to finished products.",
+  "features": [
+    "Inventory for timber, logs and chemicals, with search and stock level indicators",
+    "Production tracking from sawing to finished doors and windows",
+    "Timber treatment, with materials deducted from stock automatically",
+    "Worker attendance and payroll",
+    "Financial records",
+    "Secure login with four user roles"
+  ],
+  "mine": "I developed and refined pages of the system, and containerised the backend with Docker to prepare its production deployment.",
+  "team": [
+    "Wattegama B. C.",
+    "Perera H. L. P. S.",
+    "De Silva J. W. D. J. O.",
+    "Withanage W. D. D. R."
+  ],
+  "code": "https://github.com/WattBhanu/LumberyardManagement",
+  "videoThumb": "assets/thumbs/lumberyard-video.jpg"
+}

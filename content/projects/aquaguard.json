@@ -1,0 +1,28 @@
+{
+  "name": "AquaGuard",
+  "when": "Jul - Dec 2024",
+  "line": "Water monitoring system and automatic fish feeder",
+  "tech": [
+    "ESP32",
+    "C++",
+    "JavaScript",
+    "Firebase"
+  ],
+  "thumb": "assets/thumbs/aquaguard.jpg",
+  "video": {
+    "youtube": "ZS2cEl4Lmbc"
+  },
+  "overview": "AquaGuard monitors the water in a fish tank and feeds the fish automatically. It was designed to cut wasted resources and protect fish health in small modular aquaculture systems and home tanks.",
+  "features": [
+    "Live pH, turbidity and water temperature readings",
+    "Alerts when a reading goes outside the safe range",
+    "Scheduled feeding, and remote feeding from a web page"
+  ],
+  "mine": "We split the work without strictly assigned roles. I led the team, coordinating members and distributing tasks, designed the circuits and worked mainly on the water monitoring system.",
+  "team": [
+    "B. C. Wattegama",
+    "M. T. M. Dushan",
+    "S. Y. Jayawickrama",
+    "K. P. M. M. Pathirana"
+  ]
+}

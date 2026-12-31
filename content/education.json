@@ -1,0 +1,24 @@
+{
+  "timeline": [
+    {
+      "when": "2024 - 2028",
+      "title": "BSc (Hons) in Computer Science",
+      "place": "SLIIT (expected 2028)",
+      "skills": ["Project Management", "Business Analysis", "Quality Assurance", "Software Development", "Database Design", "C", "Java"],
+      "achievements": [
+        { "title": "Mini Hackathon", "place": "2026" }
+      ]
+    },
+    {
+      "when": "2010 - 2023",
+      "title": "Vidura College Colombo",
+      "place": "G.C.E. Advanced Level and Ordinary Level",
+      "skills": ["Graphic Design", "Video Editing"],
+      "achievements": [
+        { "title": "School Prefect" },
+        { "title": "Media Unit member" },
+        { "title": "Science, English and IT societies" }
+      ]
+    }
+  ]
+}

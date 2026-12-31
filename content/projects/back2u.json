@@ -1,0 +1,33 @@
+{
+  "name": "Back2U",
+  "when": "Aug - Oct 2026",
+  "line": "Lost and found web app with item matching",
+  "tech": [
+    ".NET 8",
+    "React",
+    "TypeScript",
+    "Kafka",
+    "MySQL",
+    "Azure"
+  ],
+  "thumb": "assets/thumbs/back2u.jpg",
+  "video": {
+    "drive": "1952nUs7hIE1w_NO1GJrgSK7e_UV9zRMU"
+  },
+  "overview": "Back2U helps people get lost belongings back. Users post reports of lost and found items, compare a likely pair with a confidence score and claim the match. Contact details are shared only once both people confirm.",
+  "features": [
+    "Lost and found reports with photos, search and filters",
+    "AI-assisted matching with a score breakdown",
+    "Appeals for matches that score too low",
+    "Admin tools for users, listings and spam review"
+  ],
+  "mine": "I built the admin verification service: match appeals with admin pages and email notifications, and detection of spam posting bursts with a review workflow.",
+  "team": [
+    "Wattegama B. C.",
+    "Lalanga J. A. L.",
+    "Ranasinghe A. B.",
+    "Karunaratne J. M. N. V. B."
+  ],
+  "code": "https://github.com/AnudaRana/LostandFoundApp",
+  "videoThumb": "assets/thumbs/back2u-video.jpg"
+}

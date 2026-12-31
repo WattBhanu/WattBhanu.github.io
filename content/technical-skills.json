@@ -1,0 +1,80 @@
+{
+  "groups": [
+    {
+      "name": "Programming languages",
+      "levels": [
+        {
+          "name": "Proficient",
+          "items": [
+            "Java",
+            "C"
+          ]
+        },
+        {
+          "name": "Working knowledge",
+          "items": [
+            "JavaScript",
+            "C#",
+            "C++",
+            "HTML",
+            "CSS"
+          ]
+        },
+        {
+          "name": "Prior exposure",
+          "items": [
+            "Python",
+            "Go",
+            "Prolog"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Frameworks and tools",
+      "items": [
+        "Spring Boot",
+        ".NET 8",
+        "React",
+        "Unity",
+        "Apache Kafka",
+        "Git",
+        "ESP32",
+        "Firebase"
+      ]
+    },
+    {
+      "name": "Databases",
+      "items": [
+        "MySQL",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "name": "Cloud and DevOps",
+      "items": [
+        "Azure",
+        "Docker",
+        "CI/CD with GitHub Actions"
+      ]
+    },
+    {
+      "name": "Testing and quality",
+      "items": [
+        "Selenium",
+        "JMeter",
+        "xUnit",
+        "SonarQube"
+      ]
+    },
+    {
+      "name": "Design and office",
+      "items": [
+        "Figma",
+        "Canva",
+        "3D modelling (Blender)",
+        "Excel"
+      ]
+    }
+  ]
+}

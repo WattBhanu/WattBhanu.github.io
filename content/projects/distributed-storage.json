@@ -1,0 +1,31 @@
+{
+  "name": "Distributed File Storage",
+  "when": "Mar 2026",
+  "line": "Fault-tolerant file storage across a cluster of nodes",
+  "tech": [
+    "Go",
+    "React"
+  ],
+  "thumb": "assets/thumbs/distributed-storage.jpg",
+  "video": {
+    "youtube": "vhVA2Ph-9dM"
+  },
+  "videoThumb": "assets/thumbs/distributed-storage-video.jpg",
+  "overview": "A file storage system that runs as a three-node cluster, so files stay available and consistent when a node fails. A Go backend serves a React file manager and a live monitoring dashboard.",
+  "features": [
+    "Raft consensus to elect a leader",
+    "Leader-directed primary-backup replication with SHA256 checksums",
+    "Heartbeat-based failure detection and automatic recovery",
+    "Berkeley and Cristian clock synchronisation, with Lamport and vector clocks",
+    "File manager with upload, search, sorting and tree or list views",
+    "Live dashboard showing what each algorithm is doing"
+  ],
+  "mine": "I built time synchronisation: Berkeley and Cristian's algorithms with Lamport and vector clocks. I also integrated the team's modules over HTTP and added the React frontend and run scripts.",
+  "team": [
+    "Wattegama B. C. - Time synchronisation",
+    "Perera H. L. P. S. - Replication",
+    "De Silva J. W. D. J. O. - Fault tolerance",
+    "Withanage W. D. D. R. - Consensus"
+  ],
+  "code": "https://github.com/WattBhanu/DistributedFileStorage_Group3"
+}

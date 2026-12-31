@@ -1,0 +1,59 @@
+{
+  "items": [
+    {
+      "title": "Medkit",
+      "note": "Haunted Hospital",
+      "image": "assets/renders/medkit.png",
+      "object": true
+    },
+    {
+      "title": "Ammo box",
+      "note": "Haunted Hospital",
+      "image": "assets/renders/ammo-box.png",
+      "object": true
+    },
+    {
+      "title": "Sanity bottle",
+      "note": "Haunted Hospital",
+      "image": "assets/renders/sanity-bottle.png",
+      "object": true
+    },
+    {
+      "title": "First aid shelf",
+      "note": "Haunted Hospital",
+      "image": "assets/renders/first-aid-shelf.png",
+      "object": true
+    },
+    {
+      "title": "Syringe gun",
+      "note": "Haunted Hospital",
+      "image": "assets/renders/syringe-gun.png",
+      "object": true
+    },
+    {
+      "title": "Lantern and pond scene",
+      "video": "assets/renders/lanterns.mp4",
+      "image": "assets/renders/lanterns.jpg",
+      "wide": true
+    },
+    {
+      "title": "TARDIS in space",
+      "note": "Doctor Who fan art",
+      "video": "assets/renders/tardis.mp4",
+      "image": "assets/renders/tardis.jpg"
+    },
+    {
+      "title": "Water light patterns",
+      "video": "assets/renders/water.mp4",
+      "image": "assets/renders/water.jpg"
+    },
+    {
+      "title": "Valentine card",
+      "image": "assets/renders/valentine-card.jpg"
+    },
+    {
+      "title": "Stylised car",
+      "image": "assets/renders/car.jpg"
+    }
+  ]
+}

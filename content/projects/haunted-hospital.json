@@ -1,0 +1,31 @@
+{
+  "name": "Haunted Hospital",
+  "when": "Sep - Dec 2026",
+  "line": "3D survival horror game with autonomous AI enemies",
+  "tech": [
+    "Unity",
+    "C#",
+    "Blender"
+  ],
+  "thumb": "assets/thumbs/haunted-hospital.jpg",
+  "video": {
+    "youtube": "nDRBBoBaAOg"
+  },
+  "overview": "A first-person survival horror shooter set in an abandoned hospital. Find the elevator code and the exit key, and get out while the building and what's in it work against you.",
+  "features": [
+    "Sound Hunter: an enemy that can't see you and tracks the noise you make",
+    "Resource Thief: steals the supplies you're short of and carries them to its stash",
+    "Environment Director: paces the horror with blackouts, whispers and phone calls",
+    "Item Spawn Director: places and replaces medkits, ammo and sanity bottles",
+    "Health, ammo and sanity to manage, plus barricades and vents"
+  ],
+  "mine": "I built the Resource Thief: how it decides which supplies to take based on what the player needs, how it picks a stash, and the tools used to test those decisions.",
+  "team": [
+    "Wattegama B. C. - Core Developer - Resource Thief",
+    "Lalanga J. A. L. - Systems Engineer - Sound Hunter",
+    "Ranasinghe A. B. - World Builder - Environment Director",
+    "Karunaratne J. M. N. V. B. - Agent Controller - Item Spawn Director"
+  ],
+  "code": "https://github.com/it24103457/Haunted-Hospital",
+  "videoThumb": "assets/thumbs/haunted-hospital-video.jpg"
+}

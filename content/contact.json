@@ -1,0 +1,23 @@
+{
+  "text": "Get in touch",
+  "links": [
+    {
+      "label": "Email",
+      "icon": "email",
+      "url": "mailto:wattbhanu@gmail.com",
+      "show": "wattbhanu@gmail.com"
+    },
+    {
+      "label": "GitHub",
+      "icon": "github",
+      "url": "https://github.com/WattBhanu",
+      "show": "github.com/WattBhanu"
+    },
+    {
+      "label": "LinkedIn",
+      "icon": "linkedin",
+      "url": "https://www.linkedin.com/in/bhanu-wattegama-647772459/",
+      "show": "Bhanu Wattegama"
+    }
+  ]
+}
