@@ -1,0 +1,61 @@
+{
+  "title": "Bhanu Wattegama",
+  "topObjects": true,
+  "sections": [
+    {
+      "id": "about",
+      "label": "About",
+      "type": "about",
+      "file": "about",
+      "show": true
+    },
+    {
+      "id": "projects",
+      "label": "Projects",
+      "type": "projects",
+      "show": true
+    },
+    {
+      "id": "technical",
+      "label": "Technical skills",
+      "type": "skills",
+      "file": "technical-skills",
+      "show": true
+    },
+    {
+      "id": "soft",
+      "label": "Soft skills",
+      "type": "skills",
+      "file": "soft-skills",
+      "show": true
+    },
+    {
+      "id": "renders",
+      "label": "3D work",
+      "type": "renders",
+      "file": "renders",
+      "show": true
+    },
+    {
+      "id": "education",
+      "label": "Education and achievements",
+      "type": "education",
+      "file": "education",
+      "show": true
+    },
+    {
+      "id": "contact",
+      "label": "Contact",
+      "type": "contact",
+      "file": "contact",
+      "show": true
+    }
+  ],
+  "projects": [
+    "haunted-hospital",
+    "back2u",
+    "lumberyard",
+    "distributed-storage",
+    "aquaguard"
+  ]
+}

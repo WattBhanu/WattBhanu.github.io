@@ -1,0 +1,24 @@
+{
+  "default": "dark",
+  "font": "'Segoe UI', system-ui, -apple-system, Roboto, sans-serif",
+  "radius": "14px",
+  "width": "980px",
+  "dark": {
+    "bg": "#0e1014",
+    "surface": "#171a21",
+    "text": "#e8eaf0",
+    "muted": "#9aa3b2",
+    "accent": "#7aa2ff",
+    "danger": "#ff6b6b",
+    "line": "#2a2f3a"
+  },
+  "light": {
+    "bg": "#f7f8fa",
+    "surface": "#ffffff",
+    "text": "#171a21",
+    "muted": "#5b6472",
+    "accent": "#2f5fd0",
+    "danger": "#c93636",
+    "line": "#dfe3ea"
+  }
+}
