@@ -308,8 +308,7 @@
 .web path { fill: none; stroke: color-mix(in srgb, var(--accent) 55%, var(--line)); stroke-width: 2; }
 .web ul { list-style: none; margin: 0; padding: 0; }
 .web li, .web .hub { position: absolute; transform: translate(-50%, -50%); margin: 0; text-align: center; border-radius: var(--radius); background: var(--surface); }
-.web li { width: max-content; max-width: 46%; padding: 10px 20px; border: 2px solid color-mix(in srgb, var(--muted) 35%, var(--line)); font-size: 1.05rem; font-weight: 600; transition: border-color .2s, box-shadow .2s; }
-.web li:hover { border-color: var(--accent); box-shadow: 0 6px 24px color-mix(in srgb, var(--accent) 30%, transparent); }
+.web li { width: max-content; max-width: 46%; padding: 10px 20px; border: 2px solid color-mix(in srgb, var(--muted) 35%, var(--line)); font-size: 1.05rem; font-weight: 600; }
 .web .hub { left: 50%; top: 50%; width: 230px; padding: 20px; border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--surface)); font-size: 1.2rem; font-weight: 700; line-height: 1.35; box-shadow: 0 8px 32px color-mix(in srgb, var(--accent) 25%, transparent); }
 .web li:nth-child(1) { left: 16%; top: 16%; }
 .web li:nth-child(2) { left: 84%; top: 16%; }
