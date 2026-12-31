@@ -1,13 +1,10 @@
 {
-  "groups": [
-    {
-      "name": "",
-      "items": [
-        "Teamwork",
-        "Communication",
-        "Leadership",
-        "Planning and organising work"
-      ]
-    }
+  "centre": "Leadership role in all 5 projects",
+  "nodes": [
+    "Teamwork",
+    "Communication",
+    "Leadership",
+    "Planning and organising",
+    "Mediating"
   ]
 }
