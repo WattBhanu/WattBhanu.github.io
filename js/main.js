@@ -4,7 +4,7 @@ import { initTheme } from './theme.js';
 import { landing } from './sections/landing.js';
 import { about } from './sections/about.js';
 import { projects } from './sections/projects.js';
-import { skills } from './sections/skills.js';
+import { skills, proficiencySwitch } from './sections/skills.js';
 import { renders, objectRow } from './sections/renders.js';
 import { education } from './sections/education.js';
 import { contact } from './sections/contact.js';
@@ -29,7 +29,7 @@ async function start() {
   document.querySelector('#topbar').append(...shown.map(s => h('a', { href: `#${s.id}` }, s.label)), themeButton);
   if (site.topObjects) page.append(objectRow(await json('content/renders.json')));
   page.append(landing(intro, contacts.links), ...shown.map((s, i) =>
-    h('section', { id: s.id }, h('h2', { class: 'reveal' }, h('span', {}, s.label)), h('div', { class: s.type === 'projects' || s.type === 'renders' ? '' : 'reveal' }, TYPES[s.type](loaded[i])))));
+    h('section', { id: s.id }, h('h2', { class: 'reveal' }, h('span', {}, s.label), loaded[i].rating && proficiencySwitch()), h('div', { class: s.type === 'projects' || s.type === 'renders' ? '' : 'reveal' }, TYPES[s.type](loaded[i])))));
 
   reveal();
   loops();

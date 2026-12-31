@@ -1,5 +1,6 @@
 import { h } from '../util.js';
 import { openMedia } from '../effects/popup.js';
+import { loops } from '../effects/loops.js';
 
 // The game objects in one row, shown at the very top of the page.
 export function objectRow(data) {
@@ -8,14 +9,51 @@ export function objectRow(data) {
       h('img', { src: item.image, alt: '' }))));
 }
 
+const captionOf = item => item.note ? `${item.title} - ${item.note}` : item.title;
+
+function picture(item, attrs = {}) {
+  if (!item.video) return h('img', { src: item.image, alt: item.title, loading: 'lazy' });
+  const video = h('video', { poster: item.image, muted: true, loop: true, playsinline: true, preload: 'none', ...attrs });
+  video.muted = true;
+  return video;
+}
+
+const tile = item => h('button', { type: 'button', class: `tile${item.wide ? ' wide' : ''}${item.object ? ' object' : ''}`, 'aria-label': captionOf(item), onclick: ev => openMedia(item, captionOf(item), ev.currentTarget.querySelector('img, video')) },
+  picture(item, { 'data-src': item.video }), h('figcaption', {}, captionOf(item)));
+
+// The whole section is one card: small still previews, opening into the large pictures.
 export function renders(data) {
-  return h('div', { class: 'grid' }, data.items.map(item => {
-    const caption = item.note ? `${item.title} - ${item.note}` : item.title;
-    const media = item.video
-      ? h('video', { poster: item.image, 'data-src': item.video, muted: true, loop: true, playsinline: true, preload: 'none' })
-      : h('img', { src: item.image, alt: item.title, loading: 'lazy' });
-    if (item.video) media.muted = true;
-    return h('button', { type: 'button', class: `tile reveal${item.wide ? ' wide' : ''}${item.object ? ' object' : ''}`, 'aria-label': caption, onclick: ev => openMedia(item, caption, ev.currentTarget.querySelector('img, video')) },
-      media, h('figcaption', {}, caption));
-  }));
+  const peek = h('span', { class: 'peek' }, data.items.map(item =>
+    h('span', { class: item.object ? 'object' : '' }, picture(item))));
+  const toggle = h('button', { type: 'button', 'aria-expanded': 'false' },
+    h('span', { class: 'head' },
+      h('span', { class: 'summary' }, h('h3', {}, 'Models, renders and animations'), h('span', {}, 'Game objects, animations and renders')),
+      h('span', { class: 'expander', 'aria-hidden': 'true' }, h('i', {}), h('i', {}))),
+    h('span', { class: 'fold' }, h('span', {}, peek)));
+  const more = h('div', {});
+  const card = h('article', { class: 'project gallery reveal' }, toggle, h('div', { class: 'more' }, more));
+
+  // Preview videos stay still until the mouse is over the card.
+  const clips = [...peek.querySelectorAll('video')];
+  const sources = data.items.filter(i => i.video).map(i => i.video);
+  const stop = () => clips.forEach(v => { if (v.src) { v.pause(); v.removeAttribute('src'); v.load(); } });
+  card.onmouseenter = () => {
+    if (card.classList.contains('open') || card.classList.contains('shut') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    clips.forEach((v, i) => { v.src = sources[i]; v.play().catch(() => {}); });
+  };
+  card.onmouseleave = () => { card.classList.remove('shut'); stop(); };
+
+  toggle.onclick = () => {
+    const open = !card.classList.contains('open');
+    stop();
+    if (open && !more.firstChild) {
+      more.append(h('div', { class: 'grid' }, data.items.map(tile)));
+      loops(more);
+      more.offsetHeight; // let the browser lay it out before animating
+    }
+    card.classList.toggle('open', open);
+    card.classList.toggle('shut', !open); // no growing until the mouse has left once
+    toggle.setAttribute('aria-expanded', String(open));
+  };
+  return card;
 }

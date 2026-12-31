@@ -230,14 +230,12 @@
 #theme { transition: background-color .15s, color .15s, border-color .15s; }
 @media (hover: hover) { #theme:not(.clicked):hover { background: var(--text); border-color: var(--text); color: var(--bg); } }
 
-/* soft skills: larger tags with a border that is easy to see */
-.group .badges .plain { font-size: 1.05rem; line-height: 1.6; padding: 5px 18px; border: 2px solid color-mix(in srgb, var(--muted) 35%, var(--line)); }
 
 /* skills gained: a small pull left, so the rounded end of the first tag looks in line with the "S" */
 .gained .chips { margin-left: -5px; }
 
 /* 3D work cards grow a little under the mouse, like the project cards */
-.tile.reveal { transition: opacity .7s, transform .7s, scale .2s, box-shadow .2s, border-color .2s; }
+.tile { transition: scale .2s, box-shadow .2s, border-color .2s; }
 @media (hover: hover) {
   .tile:hover { scale: 1.03; z-index: 1; border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); box-shadow: 0 10px 28px #0004; }
 }
@@ -265,3 +263,74 @@
   .project.open:hover { border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); box-shadow: 0 10px 28px #0004; }
   :root:not([data-theme="light"]) .project.open:hover { box-shadow: 0 6px 30px color-mix(in srgb, var(--accent) 30%, transparent), 0 0 12px #ffffff1a; }
 }
+
+/* 3D work as one card: a header, small still previews, then the large pictures when opened */
+.gallery > button { display: block; }
+.gallery .head { display: flex; align-items: center; gap: 16px; }
+.gallery > button .expander { position: relative; right: auto; bottom: auto; }
+.gallery .fold { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .4s ease; }
+.gallery.open .fold { grid-template-rows: 0fr; }
+.gallery .fold > span { overflow: hidden; min-height: 0; }
+.peek { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; padding-top: 14px; }
+.peek > span { display: block; border-radius: 8px; overflow: hidden; background: var(--bg); }
+.peek img, .peek video { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+.peek .object img { object-fit: contain; padding: 6px; }
+.gallery .more .grid { padding: 16px; margin: 0; border-top: 1px solid var(--line); }
+@media (max-width: 720px) { .peek { grid-template-columns: repeat(3, 1fr); } }
+
+/* proficiency switch at the right end of the heading */
+.levels-switch { float: right; display: inline-flex; align-items: center; gap: 10px; margin-top: 6px; border: 0; background: none; padding: 0; color: var(--muted); font-size: .9rem; font-weight: 600; transition: color .2s; }
+.levels-switch:hover, .levels-switch[aria-checked="true"] { color: var(--text); }
+.levels-switch i { position: relative; width: 40px; height: 22px; border-radius: 99px; background: var(--line); transition: background-color .25s; }
+.levels-switch i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 99px; background: #fff; box-shadow: 0 1px 3px #0006; transition: transform .3s cubic-bezier(.5,1.6,.4,1); }
+.levels-switch[aria-checked="true"] i { background: var(--accent); }
+.levels-switch[aria-checked="true"] i::after { transform: translateX(18px); }
+
+/* a rated tag: the halves slide apart and the scale opens between them (and closes again) */
+.split .cap, .split .face { display: flex; overflow: hidden; height: 26px; transition: border-radius .4s, width .4s, background-color .4s; }
+.split img { border-radius: 0; max-width: none; }
+.split .cap { width: 31.2px; border-radius: 99px 0 0 99px; }
+.split .face { border-radius: 0 99px 99px 0; }
+.split .face img { margin-left: -31.2px; }
+.split.nologo .cap { width: 0; background: var(--c); }
+.split.nologo .face { border-radius: 99px; }
+.split.nologo .face img { margin-left: 0; }
+.meter { display: flex; align-items: center; gap: 2px; overflow: hidden; width: 0; height: 26px; opacity: 0; transition: width .45s cubic-bezier(.3,1.2,.5,1), margin .45s, opacity .25s; }
+.meter i { flex: none; width: 7px; height: 12px; border-radius: 3px; background: var(--line); transition: background-color .2s; }
+.rated .meter { width: 88px; margin: 0 6px; opacity: 1; }
+.rated .meter i.on { background: color-mix(in srgb, var(--c) 70%, var(--text)); transition-delay: calc(.15s + var(--i) * 40ms); }
+.rated .split .cap, .rated .split .face { border-radius: 99px; }
+.rated .split.nologo .cap { width: 26px; }
+
+/* soft skills: a hub in the middle, lines out to floating boxes */
+.web { position: relative; height: 380px; }
+.web svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.web path { fill: none; stroke: color-mix(in srgb, var(--accent) 55%, var(--line)); stroke-width: 2; }
+.web ul { list-style: none; margin: 0; padding: 0; }
+.web li, .web .hub { position: absolute; transform: translate(-50%, -50%); margin: 0; text-align: center; border-radius: var(--radius); background: var(--surface); }
+.web li { width: max-content; max-width: 46%; padding: 10px 20px; border: 2px solid color-mix(in srgb, var(--muted) 35%, var(--line)); font-size: 1.05rem; font-weight: 600; transition: border-color .2s, box-shadow .2s; }
+.web li:hover { border-color: var(--accent); box-shadow: 0 6px 24px color-mix(in srgb, var(--accent) 30%, transparent); }
+.web .hub { left: 50%; top: 50%; width: 230px; padding: 20px; border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--surface)); font-size: 1.2rem; font-weight: 700; line-height: 1.35; box-shadow: 0 8px 32px color-mix(in srgb, var(--accent) 25%, transparent); }
+.web li:nth-child(1) { left: 16%; top: 16%; }
+.web li:nth-child(2) { left: 84%; top: 16%; }
+.web li:nth-child(3) { left: 12%; top: 72%; }
+.web li:nth-child(4) { left: 50%; top: 91%; }
+.web li:nth-child(5) { left: 88%; top: 72%; }
+@media (max-width: 720px) {
+  .web { height: 420px; }
+  .web .hub { top: 42%; width: min(210px, 70%); font-size: 1.05rem; padding: 14px; }
+  .web li { font-size: .95rem; padding: 8px 12px; }
+  .web li:nth-child(1) { left: 25%; top: 10%; }
+  .web li:nth-child(2) { left: 75%; top: 10%; }
+  .web li:nth-child(3) { left: 25%; top: 75%; }
+  .web li:nth-child(4) { left: 50%; top: 92%; }
+  .web li:nth-child(5) { left: 75%; top: 75%; }
+}
+
+/* opened up, each tag stays one pill: a backing a shade off the page holds its halves and scale together */
+.badges li.split { align-items: center; border-radius: 99px; padding: 0; transition: background-color .3s, padding .4s, box-shadow .3s; }
+.rated .badges li.split { padding: 4px; background: color-mix(in srgb, var(--text) 9%, var(--bg)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 14%, transparent); }
+.rated .meter i { background: color-mix(in srgb, var(--text) 18%, var(--bg)); }
+.badges { transition: gap .4s; }
+.rated .badges { gap: 12px 10px; }
+.rated .levels dt { line-height: 34px; }
