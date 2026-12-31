@@ -333,3 +333,7 @@
 .badges { transition: gap .4s; }
 .rated .badges { gap: 12px 10px; }
 .rated .levels dt { line-height: 34px; }
+
+/* dark mode: the game objects sit on a deeper blue instead of near-black */
+:root:not([data-theme="light"]) .peek > span.object, :root:not([data-theme="light"]) .gallery .tile.object { background: color-mix(in srgb, var(--accent) 10%, var(--bg)); }
+:root[data-theme="light"] .gallery .tile.object { background: var(--bg); }
